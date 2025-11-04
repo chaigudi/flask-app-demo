@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::850307060667:oidc-provider/oidc.eks.ap-south-1.amazonaws.com/id/1D5325776612F8F57BBBFB458B73AAB3"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "oidc.eks.ap-south-1.amazonaws.com/id/1D5325776612F8F57BBBFB458B73AAB3:sub": "system:serviceaccount:default:flask-sa"
+        }
+      }
+    }
+  ]
+}

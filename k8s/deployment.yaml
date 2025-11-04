@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flask-demo
+  template:
+    metadata:
+      labels:
+        app: flask-demo
+    spec:
+      serviceAccountName: flask-sa
+      containers:
+        - name: flask-demo
+          image: 850307060667.dkr.ecr.ap-south-1.amazonaws.com/flask-demo:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: AWS_REGION
+              value: "ap-south-1"
+            - name: SECRET_NAME
+              value: "flask/db"
